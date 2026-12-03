@@ -67,7 +67,7 @@ jobs:
 
   build-test-publish:
     name: Build, Test & Publish Docker Image
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       NEXT_PUBLIC_FIREBASE_API_KEY: "ci-placeholder"
       NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: "ci-placeholder"
