@@ -62,7 +62,7 @@ function generateConstraintChange(
         };
     } else if ((databaseCount <= 1 || mentionsDisconnected) && difficulty !== 'easy') {
         const candidateNodes = nodes.filter((n) => ['SQL', 'Blob', 'Cache', 'Server', 'LB', 'Queue', 'Kafka', 'Function', 'CDN'].includes(n.type));
-        const victim = candidateNodes.length > 0 ? candidateNodes[Math.floor(Math.random() * candidateNodes.length)] : undefined;
+        const victim = candidateNodes.length > 0 ? candidateNodes[Math.floor((crypto.getRandomValues(new Uint32Array(1))[0] / 0x100000000) * candidateNodes.length)] : undefined;
         selected = {
             type: 'reliability',
             title: 'Node Failure',
@@ -100,7 +100,7 @@ function generateConstraintChange(
     const interviewerMessage = `Hold on — before we continue, a new constraint just hit: **${selected.title}**. ${selected.description} This is the top priority right now. Walk me through how you'd address this in your current design.`;
 
     return {
-        id: `cc_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+        id: `cc_${Date.now()}_${crypto.randomUUID().replace(/-/g, '').slice(0, 8)}`,
         ...selected,
         introducedAt: new Date(),
         introducedAtMinute,
