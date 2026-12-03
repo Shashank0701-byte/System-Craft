@@ -139,7 +139,7 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
         const query = {
             _id: new Types.ObjectId(id),
             userId: user._id,
-            status: 'in_progress'
+            status: 'in_progress' as const
         };
 
         const updatedSession = await InterviewSession.findOneAndUpdate(
