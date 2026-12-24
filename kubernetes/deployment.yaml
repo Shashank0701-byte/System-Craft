@@ -19,7 +19,7 @@ spec:
         runAsUser: 1001
       containers:
       - name: system-craft
-        image: ghcr.io/shashank0701-byte/system-craft/systemcraft-web:fc6d9c13ddf027ea0c08c1e3fbeb6093bea55ffe
+        image: ghcr.io/shashank0701-byte/system-craft/systemcraft-web:b7e1172b839814d6d70e79bd26d38ba613dfddb9
         ports:
         - name: http
           containerPort: 3000
