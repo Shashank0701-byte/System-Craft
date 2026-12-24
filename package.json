@@ -43,5 +43,10 @@
     "tailwindcss": "^4",
     "typescript": "^5",
     "vitest": "^4.1.9"
+  },
+  "overrides": {
+    "mongoose": {
+      "mongodb": "7.8.0"
+    }
   }
 }
